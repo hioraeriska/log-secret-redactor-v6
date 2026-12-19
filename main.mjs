@@ -16,7 +16,9 @@ s = s.replace(/(?:sk|pk|mfk)_[-\w]{12,}/g, '[KEY]');
 const LOCAL = new Uint8Array(256);
 const DOM = new Uint8Array(256);
 const LET = new Uint8Array(256);
-for (let c = 0; c < 256; c++) {
+// Only ASCII codes can be local/domain/letter chars, so fill 0..127;
+// lookups for latin1 codes 128..255 correctly read the zero entries.
+for (let c = 0; c < 128; c++) {
   const alpha = (c >= 65 && c <= 90) || (c >= 97 && c <= 122);
   const digit = c >= 48 && c <= 57;
   if (alpha || digit || c === 46 || c === 95 || c === 37 || c === 43 || c === 45) LOCAL[c] = 1;
